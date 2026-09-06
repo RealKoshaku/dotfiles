@@ -24,8 +24,8 @@ zstyle ':completion:*' list-colors
 zstyle ':completion:*:default' menu select=1
 
 # Sources
-source ~/.config/zsh/aliases.zsh
-
+source $HOME/.config/zsh/aliases.zsh
+source $HOME/.config/zsh/paths.zsh
 # End things
 
 eval "$(sheldon source)"
