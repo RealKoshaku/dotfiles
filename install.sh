@@ -6,7 +6,16 @@ if [ $OS = "Darwin" ]; then
   echo "Welcome on your Mac!"
 elif [ $OS = "Linux" ]; then
   source /etc/os-release
-  echo "Welcom on your $PRETTY_NAME"
+  echo "Welcome on your $PRETTY_NAME"
+  
+  case $ID in
+    debian)
+      echo "Helo Deb Deb"
+      ;;
+    *)
+      echo "Helo $ID"
+      ;;
+  esac
 else
   "What the hell are you doing here ${OS}?"
 fi
