@@ -31,4 +31,3 @@ source $HOME/.config/zsh/paths.zsh
 eval "$(sheldon source)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
-
