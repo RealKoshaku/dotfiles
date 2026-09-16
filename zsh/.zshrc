@@ -12,7 +12,6 @@ compinit
 # End of lines added by compinstall
 
 # Some variables
-
 export EDITOR="nvim"
 
 # Selection menu
@@ -25,9 +24,11 @@ zstyle ':completion:*:default' menu select=1
 
 # Sources
 source $HOME/.config/zsh/aliases.zsh
-source $HOME/.config/zsh/paths.zsh
-# End things
+if [[ -e $HOME/.config/zsh/paths.zsh ]]; then
+  source $HOME/.config/zsh/paths.zsh
+fi
 
+# End things
 eval "$(sheldon source)"
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
