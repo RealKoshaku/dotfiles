@@ -6,7 +6,7 @@ alias ll="eza -la --icons=always"
 
 # Aliases with kitten
 
-alias ssh="kitten ssh"
+(( $+commands[kitten] )) && alias ssh="kitten ssh"
 
 # Useful aliases
 alias ff="fastfetch"

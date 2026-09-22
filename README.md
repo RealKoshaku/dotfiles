@@ -61,13 +61,29 @@ curl -sS https://starship.rs/install.sh | sh
 
 ## Installation
 
+### Automatic
+
+Clone this repository and run `install.sh`. It detects your OS (macOS, Fedora, Debian and derivatives), installs the required tools, symlinks the packages below with Stow, and sets zsh as your default shell:
+
+```bash
+git clone <repo-url> ~/dotfiles
+cd ~/dotfiles
+sh install.sh
+```
+
+The script is idempotent — you can re-run it any time (e.g. after adding a new tool to `TOOLS` in the script). When a tool isn't packaged for your distro (e.g. `starship`, `sheldon` or `eza` on Debian), it falls back to the tool's official installer and puts the binary in `~/.local/bin`.
+
+Tested in Docker containers on `debian:bookworm` and `fedora:latest` (both `aarch64`), and manually on macOS.
+
+### Manual
+
 1. Clone this repository:
 
 ```bash
 git clone <repo-url> ~/dotfiles
 ```
 
-2. Use Stow to symlink the packages you want into your home directory:
+2. Install the prerequisites above, then use Stow to symlink the packages you want into your home directory:
 
 ```bash
 cd ~/dotfiles
@@ -91,7 +107,6 @@ exec zsh
 
 ## Notes
 
-- **`install.sh` is not usable yet** -- it is a work in progress and should not be run.
 - Zoxide is initialized in `.zshrc` via `eval "$(zoxide init zsh)"`.
 - Sheldon sources plugins defined in `sheldon/.config/sheldon/plugins.toml`.
 - Starship prompt is initialized in `.zshrc` via `eval "$(starship init zsh)"`.
