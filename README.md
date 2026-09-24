@@ -110,4 +110,3 @@ exec zsh
 - Zoxide is initialized in `.zshrc` via `eval "$(zoxide init zsh)"`.
 - Sheldon sources plugins defined in `sheldon/.config/sheldon/plugins.toml`.
 - Starship prompt is initialized in `.zshrc` via `eval "$(starship init zsh)"`.
-this is a test
