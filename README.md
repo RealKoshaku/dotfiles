@@ -5,7 +5,7 @@ My personal dotfiles for Zsh, managed with [GNU Stow](https://www.gnu.org/softwa
 ## What's Included
 
 | Package | Purpose |
-|---------|---------|
+| --------- | --------- |
 | **zsh** | Zsh config (`.zshrc`, aliases, paths) |
 | **sheldon** | Plugin manager for Zsh |
 | **zoxide** | Smarter `cd` replacement |
@@ -83,7 +83,7 @@ Tested in Docker containers on `debian:bookworm` and `fedora:latest` (both `aarc
 git clone <repo-url> ~/dotfiles
 ```
 
-2. Install the prerequisites above, then use Stow to symlink the packages you want into your home directory:
+1. Install the prerequisites above, then use Stow to symlink the packages you want into your home directory:
 
 ```bash
 cd ~/dotfiles
@@ -99,7 +99,7 @@ stow starship
 
 Stow will create symlinks in `~/` pointing to the files inside each package folder. For example, `stow zsh` symlinks `zsh/.zshrc` to `~/.zshrc`.
 
-3. Reload your shell:
+1. Reload your shell:
 
 ```bash
 exec zsh
@@ -110,3 +110,4 @@ exec zsh
 - Zoxide is initialized in `.zshrc` via `eval "$(zoxide init zsh)"`.
 - Sheldon sources plugins defined in `sheldon/.config/sheldon/plugins.toml`.
 - Starship prompt is initialized in `.zshrc` via `eval "$(starship init zsh)"`.
+this is a test
