@@ -1,6 +1,6 @@
 # Dotfiles
 
-My personal dotfiles for Zsh, managed with [GNU Stow](https://www.gnu.org/software/stow/).
+My personal dotfiles for Zsh and kitty, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## What's Included
 
@@ -10,6 +10,26 @@ My personal dotfiles for Zsh, managed with [GNU Stow](https://www.gnu.org/softwa
 | **sheldon** | Plugin manager for Zsh |
 | **zoxide** | Smarter `cd` replacement |
 | **starship** | Cross-shell prompt |
+| **kitty** | Terminal (Kanagawa and Tokyo Night themes) |
+| **atuin** | Searchable shell history, local only |
+
+## Cheat sheet
+
+| Keys / command | What it does |
+| --------- | --------- |
+| `Tab` | Fuzzy completion with preview (`<` / `>` switch groups) |
+| `Ctrl+R` | Search the whole history |
+| `Ctrl+T` | Insert a file path |
+| `z name`, `zi` | Jump to a known folder, or pick one |
+| `y` | Browse files with yazi, and stay in the folder you quit from |
+| `lg` | lazygit |
+| `lt` | Tree view |
+| `theme tokyo-night`, `theme kanagawa` | Switch theme live |
+| `Cmd+D`, `Cmd+Shift+D` | Split the kitty window |
+| `Cmd+Alt+arrows` | Move between splits |
+| `Cmd+Shift+Enter` | Zoom the current split |
+| `Cmd+Up`, `Cmd+Down` | Jump between prompts |
+| `Cmd+Shift+O` | Open the last command's output in a pager |
 
 ## Prerequisites
 
@@ -59,6 +79,10 @@ sudo apt install starship # Debian/Ubuntu
 curl -sS https://starship.rs/install.sh | sh
 ```
 
+### Other tools
+
+`install.sh` also installs fzf, fd, bat, atuin, delta, yazi, lazygit and kitty. The config skips most of them when missing. On Linux, install JetBrainsMono Nerd Font by hand, and expect some of these tools to be missing from the distro's repos.
+
 ## Installation
 
 ### Automatic
@@ -89,12 +113,14 @@ git clone <repo-url> ~/dotfiles
 cd ~/dotfiles
 
 # Install everything
-stow zsh sheldon starship
+stow zsh sheldon starship kitty atuin
 
 # Or install individually
 stow zsh
 stow sheldon
 stow starship
+stow kitty
+stow atuin
 ```
 
 Stow will create symlinks in `~/` pointing to the files inside each package folder. For example, `stow zsh` symlinks `zsh/.zshrc` to `~/.zshrc`.

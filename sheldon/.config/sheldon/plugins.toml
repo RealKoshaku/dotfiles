@@ -12,16 +12,20 @@
 shell = "zsh"
 [plugins]
 
+# Order matters: completions -> compinit -> fzf-tab -> the widgets below.
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+dir = "src"
+apply = ["fpath"]
+
+[plugins.compinit]
+inline = 'source "$HOME/.config/zsh/completion.zsh"'
+
+[plugins.fzf-tab]
+github = "Aloxaf/fzf-tab"
+
 [plugins.zsh-autosuggestions]
 github = "zsh-users/zsh-autosuggestions"
 
 [plugins.zsh-syntax-highlighting]
 github = "zsh-users/zsh-syntax-highlighting"
-
-[plugins.zsh-completions]
-github = "zsh-users/zsh-completions.git"
-
-# For example:
-#
-# [plugins.base16]
-# github = "chriskempson/base16-shell"

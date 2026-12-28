@@ -10,3 +10,7 @@ alias ll="eza -la --icons=always"
 
 # Useful aliases
 alias ff="fastfetch"
+
+# Tree view, git interface
+alias lt="eza --tree --level=2 --icons=always --group-directories-first"
+(( $+commands[lazygit] )) && alias lg="lazygit"

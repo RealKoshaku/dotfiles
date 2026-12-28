@@ -10,10 +10,10 @@ DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 BIN_DIR="$HOME/.local/bin"
 
 # Paquets Stow à lier dans $HOME
-STOW_PACKAGES="zsh sheldon starship"
+STOW_PACKAGES="zsh sheldon starship kitty atuin"
 
 # Outils à installer, sous la forme "commande:paquet"
-TOOLS="git:git curl:curl zsh:zsh stow:stow nvim:neovim eza:eza zoxide:zoxide starship:starship sheldon:sheldon fastfetch:fastfetch"
+TOOLS="git:git curl:curl zsh:zsh stow:stow nvim:neovim eza:eza zoxide:zoxide starship:starship sheldon:sheldon fastfetch:fastfetch fzf:fzf fd:fd bat:bat atuin:atuin delta:git-delta yazi:yazi lazygit:lazygit kitty:kitty"
 
 export PATH="$BIN_DIR:$PATH"
 FAILED=""
@@ -144,6 +144,17 @@ install_tools() {
   done
 }
 
+install_font() {
+  # Sous Linux, la police est à installer à la main (voir README)
+  [ "$OS" = "macos" ] || return 0
+  if brew list --cask font-jetbrains-mono-nerd-font >/dev/null 2>&1; then
+    info "Police déjà installée"
+  else
+    info "Installation de la police JetBrainsMono Nerd Font…"
+    brew install --cask font-jetbrains-mono-nerd-font || FAILED="$FAILED police"
+  fi
+}
+
 # --- Liens symboliques -------------------------------------------------------
 
 link_dotfiles() {
@@ -202,6 +213,7 @@ main() {
   info "Système détecté : $OS"
   pm_setup
   install_tools
+  install_font
   link_dotfiles
   if has sheldon; then
     info "Téléchargement des plugins sheldon…"
